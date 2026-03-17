@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noir Barber</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" />
+  <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'DM Sans', sans-serif; background: #FAFAF7; color: #1a1a1a; }
+
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.5rem 2.5rem; background: #FAFAF7;
+      border-bottom: 0.5px solid #e0ded8; position: sticky; top: 0; z-index: 10;
+    }
+    .logo { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400; letter-spacing: 0.08em; }
+    .nav-right { display: flex; align-items: center; gap: 2rem; }
+    .nav-links { display: flex; gap: 2rem; font-size: 13px; color: #555; letter-spacing: 0.04em; }
+    .nav-links a { text-decoration: none; color: inherit; transition: color 0.2s; cursor: pointer; }
+    .nav-links a:hover { color: #1a1a1a; }
+    .lang-switcher { display: flex; gap: 6px; }
+    .lang-btn {
+      background: none; border: 0.5px solid #ddd; color: #aaa;
+      padding: 4px 8px; cursor: pointer; font-family: 'DM Sans', sans-serif;
+      font-size: 11px; letter-spacing: 0.08em; transition: all 0.15s;
+    }
+    .lang-btn:hover { border-color: #888; color: #555; }
+    .lang-btn.active { border-color: #1a1a1a; color: #1a1a1a; }
+
+    .hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 88vh; align-items: center; }
+    .hero-text { padding: 4rem 2.5rem; }
+    .hero-eyebrow { font-size: 11px; letter-spacing: 0.18em; color: #888; text-transform: uppercase; margin-bottom: 1.5rem; }
+    .hero-title { font-family: 'Cormorant Garamond', serif; font-size: 56px; font-weight: 300; line-height: 1.1; margin-bottom: 1.5rem; color: #111; }
+    .hero-sub { font-size: 15px; color: #666; line-height: 1.7; max-width: 360px; margin-bottom: 2.5rem; }
+    .btn-primary {
+      display: inline-block; background: #1a1a1a; color: #fafaf7;
+      padding: 13px 28px; font-size: 13px; letter-spacing: 0.06em;
+      cursor: pointer; border: none; font-family: 'DM Sans', sans-serif; text-decoration: none;
+    }
+    .hero-img { height: 100%; min-height: 88vh; overflow: hidden; }
+    .hero-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .section { padding: 5rem 2.5rem; }
+    .section-label { font-size: 11px; letter-spacing: 0.18em; color: #888; text-transform: uppercase; margin-bottom: 1rem; }
+    .section-title { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 300; margin-bottom: 3rem; color: #111; }
+
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #e0ded8; border: 1px solid #e0ded8; }
+    .service-card { background: #FAFAF7; padding: 0 0 2rem 0; }
+    .service-img { width: 100%; height: 180px; object-fit: cover; display: block; margin-bottom: 1.5rem; }
+    .service-inner { padding: 0 1.5rem; }
+    .service-name { font-size: 15px; font-weight: 500; margin-bottom: 0.5rem; }
+    .service-desc { font-size: 13px; color: #888; line-height: 1.6; margin-bottom: 1.5rem; }
+    .service-price { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 300; color: #111; }
+
+    .book-section {
+      padding: 5rem 2.5rem; background: #f3f1ec;
+      border-top: 0.5px solid #e0ded8; border-bottom: 0.5px solid #e0ded8;
+    }
+    .book-top { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: end; margin-bottom: 3rem; }
+    .book-title { font-family: 'Cormorant Garamond', serif; font-size: 40px; font-weight: 300; line-height: 1.2; color: #111; margin-bottom: 0.75rem; }
+    .book-sub { font-size: 14px; color: #888; line-height: 1.7; }
+    .book-note { font-size: 13px; color: #bbb; text-align: right; align-self: end; }
+    .calendly-wrapper { border: 0.5px solid #e0ded8; background: #fff; overflow: hidden; }
+    .calendly-inline-widget { min-width: 320px; height: 700px; }
+
+    .contact-section {
+      padding: 4rem 2.5rem; display: grid; grid-template-columns: 1fr 1fr 1fr;
+      gap: 3rem; border-top: 0.5px solid #e0ded8;
+    }
+    .contact-label { font-size: 11px; letter-spacing: 0.15em; color: #888; text-transform: uppercase; margin-bottom: 0.75rem; }
+    .contact-value { font-size: 15px; line-height: 1.7; color: #1a1a1a; }
+
+    footer {
+      padding: 1.5rem 2.5rem; border-top: 0.5px solid #e0ded8;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-copy { font-size: 12px; color: #aaa; }
+    .footer-brand { font-family: 'Cormorant Garamond', serif; font-size: 16px; color: #888; }
+
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-img { min-height: 300px; }
+      .hero-title { font-size: 36px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .book-top { grid-template-columns: 1fr; gap: 1rem; }
+      .book-note { text-align: left; }
+      .contact-section { grid-template-columns: 1fr; }
+      .calendly-inline-widget { height: 900px; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">NOIR BARBER</div>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="#services" data-i18n="nav_services"></a>
+        <a href="#book" data-i18n="nav_book"></a>
+        <a href="#contact" data-i18n="nav_contact"></a>
+      </div>
+      <div class="lang-switcher">
+        <button class="lang-btn active" onclick="setLang('fi')">FI</button>
+        <button class="lang-btn" onclick="setLang('sv')">SV</button>
+        <button class="lang-btn" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-text">
+      <div class="hero-eyebrow" data-i18n="hero_eyebrow"></div>
+      <h1 class="hero-title" data-i18n="hero_title"></h1>
+      <p class="hero-sub" data-i18n="hero_sub"></p>
+      <a href="#book" class="btn-primary" data-i18n="hero_btn"></a>
+    </div>
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=900&q=80&fit=crop" alt="Barber" />
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="section-label" data-i18n="services_label"></div>
+    <div class="section-title" data-i18n="services_title"></div>
+    <div class="services-grid">
+      <div class="service-card">
+        <img class="service-img" src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&q=80&fit=crop" alt="Haircut" />
+        <div class="service-inner">
+          <div class="service-name" data-i18n="s1_name"></div>
+          <div class="service-desc" data-i18n="s1_desc"></div>
+          <div class="service-price">35 €</div>
+        </div>
+      </div>
+      <div class="service-card">
+        <img class="service-img" src="https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&q=80&fit=crop" alt="Beard" />
+        <div class="service-inner">
+          <div class="service-name" data-i18n="s2_name"></div>
+          <div class="service-desc" data-i18n="s2_desc"></div>
+          <div class="service-price">25 €</div>
+        </div>
+      </div>
+      <div class="service-card">
+        <img class="service-img" src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&q=80&fit=crop" alt="Full service" />
+        <div class="service-inner">
+          <div class="service-name" data-i18n="s3_name"></div>
+          <div class="service-desc" data-i18n="s3_desc"></div>
+          <div class="service-price">55 €</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="book-section" id="book">
+    <div class="book-top">
+      <div>
+        <div class="section-label" data-i18n="book_label"></div>
+        <div class="book-title" data-i18n="book_title"></div>
+        <div class="book-sub" data-i18n="book_sub"></div>
+      </div>
+      <div class="book-note" data-i18n="book_note"></div>
+    </div>
+    <div class="calendly-wrapper">
+      <div
+        class="calendly-inline-widget"
+        data-url="https://calendly.com/bloabebin/30min?hide_gdpr_banner=1&background_color=ffffff&text_color=1a1a1a&primary_color=1a1a1a"
+      ></div>
+    </div>
+  </section>
+
+  <section class="contact-section" id="contact">
+    <div>
+      <div class="contact-label" data-i18n="contact_address"></div>
+      <div class="contact-value">Mannerheimintie 12<br>00100 Helsinki</div>
+    </div>
+    <div>
+      <div class="contact-label" data-i18n="contact_hours"></div>
+      <div class="contact-value" data-i18n="contact_hours_val"></div>
+    </div>
+    <div>
+      <div class="contact-label" data-i18n="contact_contact"></div>
+      <div class="contact-value">info@noirbarber.fi<br>+358 40 123 4567</div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-copy" data-i18n="footer_copy"></div>
+    <div class="footer-brand">NOIR BARBER</div>
+  </footer>
+
+  <script>
+    const t = {
+      fi: {
+        nav_services: "Palvelut", nav_book: "Varaa aika", nav_contact: "Yhteystiedot",
+        hero_eyebrow: "Helsinki — vuodesta 2018",
+        hero_title: "The art of a perfect cut.",
+        hero_sub: "Perinteinen käsityö kohtaa modernin tarkkuuden. Otamme aikaa jokaiselle asiakkaalle.",
+        hero_btn: "Varaa aika",
+        services_label: "Mitä tarjoamme", services_title: "Palvelut & hinnat",
+        s1_name: "Miesten leikkaus", s1_desc: "Klassinen leikkaus viimeistelyllä ja muotoilulla. N. 45 min.",
+        s2_name: "Parranajo", s2_desc: "Muotoilu, trimmaus ja partavesi. N. 30 min.",
+        s3_name: "Leikkaus + parta", s3_desc: "Täydellinen hoito viimeistellylle tulokselle. N. 70 min.",
+        book_label: "Varaa aika", book_title: "Valitse sopiva päivä.",
+        book_sub: "Valitse palvelu, päivämäärä ja aika suoraan kalenterista. Saat automaattisen vahvistuksen sähköpostitse.",
+        book_note: "Powered by Calendly — ilmainen asiakkaalle.",
+        contact_address: "Osoite", contact_hours: "Aukioloajat",
+        contact_hours_val: "Ma–Pe 10–19<br>La 10–16<br>Su suljettu",
+        contact_contact: "Yhteystiedot", footer_copy: "© 2025 Noir Barber"
+      },
+      sv: {
+        nav_services: "Tjänster", nav_book: "Boka", nav_contact: "Kontakt",
+        hero_eyebrow: "Helsingfors — sedan 2018",
+        hero_title: "The art of a perfect cut.",
+        hero_sub: "Traditionellt hantverk möter modern precision. Vi tar oss tid med varje kund.",
+        hero_btn: "Boka tid",
+        services_label: "Vad vi erbjuder", services_title: "Tjänster & priser",
+        s1_name: "Herrklippning", s1_desc: "Klassisk klippning med finish och styling. Ca 45 min.",
+        s2_name: "Skäggtrimmning", s2_desc: "Formning, trimning och rakvatten. Ca 30 min.",
+        s3_name: "Klipp + skägg", s3_desc: "Komplett behandling för ett polerat resultat. Ca 70 min.",
+        book_label: "Boka tid", book_title: "Välj en dag som passar.",
+        book_sub: "Välj tjänst, datum och tid direkt i kalendern. Du får en bekräftelse via email automatiskt.",
+        book_note: "Drivs av Calendly — kostnadsfritt för dig som kund.",
+        contact_address: "Adress", contact_hours: "Öppettider",
+        contact_hours_val: "Mån–Fre 10–19<br>Lör 10–16<br>Sön stängt",
+        contact_contact: "Kontakt", footer_copy: "© 2025 Noir Barber"
+      },
+      en: {
+        nav_services: "Services", nav_book: "Book", nav_contact: "Contact",
+        hero_eyebrow: "Helsinki — since 2018",
+        hero_title: "The art of a perfect cut.",
+        hero_sub: "Traditional craft meets modern precision. We take our time with every client.",
+        hero_btn: "Book now",
+        services_label: "What we offer", services_title: "Services & pricing",
+        s1_name: "Men's haircut", s1_desc: "Classic cut with finish and styling. Approx. 45 min.",
+        s2_name: "Beard trim", s2_desc: "Shaping, trimming and aftershave. Approx. 30 min.",
+        s3_name: "Cut + beard", s3_desc: "Full treatment for a polished result. Approx. 70 min.",
+        book_label: "Book an appointment", book_title: "Pick a day that works.",
+        book_sub: "Choose your service, date and time directly in the calendar. You'll receive an automatic email confirmation.",
+        book_note: "Powered by Calendly — free for clients.",
+        contact_address: "Address", contact_hours: "Opening hours",
+        contact_hours_val: "Mon–Fri 10–19<br>Sat 10–16<br>Sun closed",
+        contact_contact: "Contact", footer_copy: "© 2025 Noir Barber"
+      }
+    };
+
+    function setLang(lang) {
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`).classList.add('active');
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (t[lang][key] !== undefined) el.innerHTML = t[lang][key];
+      });
+      document.documentElement.lang = lang;
+    }
+
+    setLang('fi');
+  </script>
+</body>
+</html>
